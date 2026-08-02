@@ -1,0 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+:root{
+  --ink:#16233F; --paper:#F7F5F0; --paper-dim:#EDEAE1;
+  --amber:#E8A33D; --teal:#1D6F64; --coral:#C1443C; --slate:#5A6B85; --line:#D8D3C4; --white:#FFFFFF;
+  --display:'Big Shoulders Display',sans-serif; --body:'Public Sans',sans-serif; --mono:'IBM Plex Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.5;}
+a{color:inherit;} img{max-width:100%;display:block;}
+button,input,select{font-family:var(--body);}
+button{cursor:pointer;border:none;background:none;}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:50;background:var(--ink);color:var(--paper);border-bottom:3px solid var(--amber);}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;}
+.brand{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:0.5px;display:flex;align-items:center;gap:10px;text-decoration:none;}
+.navlinks{display:flex;gap:24px;list-style:none;font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:1px;align-items:center;}
+.navlinks a{opacity:0.85;text-decoration:none;}
+.navlinks a:hover{opacity:1;color:var(--amber);}
+@media (max-width:760px){.navlinks{gap:14px;}}
+
+/* ===== BUTTONS - FIXED SIZE ===== */
+.btn{font-family:var(--mono);font-size:12px;letter-spacing:0.5px;text-transform:uppercase;padding:9px 18px;border-radius:4px;font-weight:600;transition:transform .15s;display:inline-block;border:none;cursor:pointer;}
+.btn:active{transform:scale(0.97);}
+.btn-primary{background:var(--amber);color:var(--ink);}
+.btn-primary:hover{background:#f0b45c;}
+.btn-outline{background:none;border:1.5px solid var(--ink);color:var(--ink);}
+.btn-outline.light{border-color:var(--paper);color:var(--paper);}
+.btn-danger{background:var(--coral);color:white;}
+.btn-block{width:100%;text-align:center;}
+.btn-small{font-size:10px;padding:5px 10px;}
+.btn-success{background:var(--teal);color:white;}
+
+.card{background:var(--white);border:1px solid var(--line);border-radius:6px;}
+.eyebrow-mono{font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--amber);margin-bottom:12px;}
+
+footer{background:var(--ink);color:#8A93A8;padding:30px 0;font-family:var(--mono);font-size:12px;text-align:center;letter-spacing:0.5px;}
+footer b{color:var(--amber);}
+
+/* ===== AUTH PAGE ===== */
+.auth-shell{min-height:calc(100vh - 64px - 78px);display:grid;grid-template-columns:1fr 1fr;}
+@media (max-width:860px){.auth-shell{grid-template-columns:1fr;}}
+.auth-visual{background:var(--ink);padding:48px;display:flex;flex-direction:column;justify-content:center;}
+.auth-visual h2{font-family:var(--display);color:var(--paper);font-size:clamp(28px,3vw,38px);font-weight:800;margin:18px 0 10px;max-width:420px;}
+.auth-visual p{color:#AEB7CC;font-size:14px;max-width:400px;}
+.auth-form-side{display:flex;align-items:center;justify-content:center;padding:48px 24px;}
+.auth-box{max-width:380px;width:100%;}
+.auth-tabs{display:flex;gap:8px;margin-bottom:26px;}
+.auth-tab{padding:8px 14px;border-radius:20px;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:1px;border:1.5px solid var(--ink);cursor:pointer;}
+.auth-tab.active{background:var(--ink);color:var(--paper);}
+.field{margin-bottom:14px;}
+.field label{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:0.5px;color:var(--slate);display:block;margin-bottom:4px;}
+.field input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:4px;font-size:14px;background:var(--white);}
+.field input:focus{border-color:var(--teal);}
+.form-msg{font-family:var(--mono);font-size:12px;padding:8px 12px;border-radius:4px;margin-bottom:12px;display:none;}
+.form-msg.show{display:block;}
+.form-msg.err{background:rgba(193,68,60,0.08);color:var(--coral);}
+.form-msg.ok{background:rgba(29,111,100,0.08);color:var(--teal);}
+.auth-hint{font-size:12px;color:var(--slate);margin-top:14px;text-align:center;}
+
+/* ===== DASHBOARD ===== */
+.db-header{background:var(--ink);color:var(--paper);padding:34px 0 28px;}
+.db-profile{display:flex;align-items:center;gap:16px;}
+.db-profile img{width:52px;height:52px;border-radius:50%;}
+.db-profile h1{font-family:var(--display);font-weight:800;font-size:30px;}
+.db-profile span{font-family:var(--mono);font-size:12px;color:#AEB7CC;}
+.db-topbar{display:flex;justify-content:space-between;align-items:center;}
+
+.db-main{padding:44px 0 70px;}
+.db-section{margin-bottom:48px;}
+.db-section-head{display:flex;align-items:center;gap:12px;margin-bottom:18px;}
+.db-section-head img{width:34px;height:34px;}
+.db-section-head h3{font-family:var(--display);font-weight:800;font-size:19px;}
+.db-section-head .count{font-family:var(--mono);font-size:12px;color:var(--slate);}
+
+.flight-item, .booking-item, .receipt-item{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);}
+.flight-item:last-child, .booking-item:last-child, .receipt-item:last-child{border-bottom:none;}
+.status{font-size:11px;font-weight:600;padding:4px 10px;border-radius:3px;display:inline-block;font-family:var(--mono);text-transform:uppercase;}
+.status.ontime{background:rgba(29,111,100,0.1);color:var(--teal);}
+.status.delayed{background:rgba(193,68,60,0.1);color:var(--coral);}
+.status.boarding{background:rgba(232,163,61,0.15);color:#b97a1f;}
+.status.confirmed{background:rgba(29,111,100,0.1);color:var(--teal);}
+.status.cancelled{background:rgba(193,68,60,0.1);color:var(--coral);}
+.item-meta{font-family:var(--mono);font-size:11px;color:var(--slate);margin-top:4px;}
+.item-amount{font-family:var(--mono);font-weight:600;}
+
+.empty-state{padding:32px;text-align:center;color:var(--slate);font-family:var(--mono);font-size:13px;}
+.loading-state{padding:40px;text-align:center;color:var(--slate);font-family:var(--mono);font-size:13px;}
+
+/* ===== FLIGHT SEARCH & BOOKING ===== */
+.search-form{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:14px;align-items:end;padding:20px;border-bottom:1px solid var(--line);}
+@media (max-width:860px){.search-form{grid-template-columns:1fr 1fr;}}
+.search-form{position:relative;}
+.autocomplete-field{position:relative;}
+.search-form input{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:4px;font-size:13px;background:var(--white);}
+.search-form input:focus{border-color:var(--teal);}
+.search-form .btn{font-size:12px;padding:9px 16px;white-space:nowrap;}
+.btn-spacer-label{visibility:hidden;font-family:var(--mono);font-size:11px;display:block;margin-bottom:4px;}
+.autocomplete-list{position:absolute;top:100%;left:0;right:0;background:var(--white);border:1px solid var(--line);border-top:none;border-radius:0 0 4px 4px;z-index:20;max-height:170px;overflow-y:auto;display:none;box-shadow:0 6px 14px rgba(0,0,0,0.08);}
+.autocomplete-list.show{display:block;}
+.autocomplete-item{padding:8px 13px;font-size:13px;cursor:pointer;}
+.autocomplete-item:hover,.autocomplete-item.active{background:var(--paper-dim);}
+.flight-result-item{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);}
+.flight-result-item:last-child{border-bottom:none;}
+.flight-result-item .price{font-family:var(--mono);font-weight:700;font-size:16px;}
+
+/* ===== TRACK-A-FLIGHT RESULT ===== */
+.track-result{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:16px 20px;}
+
+/* ===== HOTEL ROOM SEARCH RESULTS (dashboard) ===== */
+.roomgrid .roomcard{overflow:hidden;}
+.roomgrid .roomcard .thumb{height:150px;padding:0;overflow:hidden;background:var(--paper-dim);}
+.roomgrid .roomcard .thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+
+/* ===== MODALS (seat picker / room confirm) ===== */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(22,35,63,0.6);z-index:300;align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.show{display:flex;}
+.modal-box{max-width:660px;width:100%;max-height:88vh;overflow-y:auto;padding:26px;}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.modal-header h4{font-family:var(--display);font-weight:800;font-size:22px;}
+.modal-close{font-size:16px;color:var(--slate);padding:4px 8px;}
+.modal-close:hover{color:var(--coral);}
+.room-modal-thumb{width:100%;height:160px;border-radius:6px;object-fit:cover;margin-bottom:14px;}
+.seat-grid-wrap .cabin-label:first-child{margin-top:0;}
+.modal-box .seatwrap{gap:20px;}
+.modal-box .seatmap{padding:0;}
+@media (max-width:600px){.modal-box .seatwrap{grid-template-columns:1fr;}}

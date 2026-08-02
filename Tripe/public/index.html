@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MakeMyTripe — Book, Track, Fly</title>
+<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="landing.css?v=2">
+<style>
+/* Force Fix */
+.btn { font-size: 11px !important; padding: 7px 14px !important; }
+.navlinks { font-size: 10px !important; }
+.navlinks .btn { font-size: 10px !important; padding: 5px 12px !important; }
+.hero h1 { font-size: 42px !important; }
+.hero p.lede { font-size: 14px !important; }
+.hero-cta .btn { font-size: 12px !important; padding: 8px 20px !important; }
+.flight-no { font-size: 13px !important; }
+.route, .eta { font-size: 11px !important; }
+.board-row { padding: 10px 16px !important; font-size: 11px !important; }
+.board-head { font-size: 9px !important; padding: 8px 16px !important; }
+.sec-head h2 { font-size: 30px !important; }
+.sec-desc { font-size: 13px !important; }
+.price-now { font-size: 36px !important; }
+.freeze-box h4 { font-size: 16px !important; }
+.freeze-box p { font-size: 12px !important; }
+.review { padding: 14px 18px !important; }
+.rev-name { font-size: 13px !important; }
+.rev-body { font-size: 13px !important; }
+.reccard .destthumb span { font-size: 16px !important; }
+.why-btn { font-size: 10px !important; }
+.fb-btn { font-size: 13px !important; padding: 3px 7px !important; }
+.track-btn { font-size: 9px !important; padding: 3px 8px !important; }
+
+/* Recommendation Images */
+.rec-img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 6px 6px 0 0;
+}
+.reccard .destthumb {
+  height: 140px !important;
+  padding: 0 !important;
+  overflow: hidden;
+  border-radius: 6px 6px 0 0;
+}
+.reccard .destthumb span {
+  display: none;
+}
+
+/* Review Photos */
+.review-photos {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0 10px;
+  flex-wrap: wrap;
+}
+.review-photo-img {
+  width: 120px;
+  height: 90px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  transition: transform 0.2s;
+  cursor: pointer;
+}
+.review-photo-img:hover {
+  transform: scale(1.05);
+}
+
+/* Recommendations - Clean heading */
+.rec-heading {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(26px,3.5vw,38px);
+  letter-spacing: -0.5px;
+}
+.rec-sub {
+  color: var(--slate);
+  font-size: 14px;
+  margin-top: 4px;
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a href="index.html" class="brand"><img src="images/logo.svg" alt="" width="28" height="28">MakeMyTripe</a>
+    <ul class="navlinks">
+      <li><a href="#status">Flight Status</a></li>
+      <li><a href="#rooms">Rooms</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#cancel">Cancel &amp; Refund</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#recs">For You</a></li>
+      <li><a href="login.html" class="btn btn-primary" style="padding:5px 12px !important;font-size:10px !important;">Log in</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="status">
+  <div class="wrap">
+    <h1>Every gate, every price,<br>tracked in real time.</h1>
+    <div class="hero-cta">
+      <a href="login.html" class="btn btn-primary">Create your account</a>
+      <a href="dashboard.html" class="btn btn-outline light">View my account</a>
+    </div>
+
+    <div class="board" role="table" aria-label="Live flight status board">
+      <div class="board-head" role="row"><div>Flight</div><div>Route</div><div>Status</div><div>ETA</div><div>Track</div></div>
+      <div id="boardBody"></div>
+    </div>
+  </div>
+</header>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="sec-tag">Dynamic Pricing</div><h2>Prices move.<br>Now you can see why.</h2></div>
+    </div>
+    <div class="pricing-grid">
+      <div class="card price-panel">
+        <div id="priceTag" class="price-tag">▲ 12% — peak season demand</div>
+        <div class="price-now">₹<span id="priceNow">7,240</span><sup> / seat, incl. taxes</sup></div>
+        <svg class="chart" id="priceChart" viewBox="0 0 560 150" preserveAspectRatio="none"></svg>
+        <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--slate);margin-top:4px;">
+          <span>30 days ago</span><span>Today</span>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="padding:20px;">
+          <h4 class="sec-tag" style="margin-bottom:10px;">What's moving this fare</h4>
+          <ul class="factor-list">
+            <li>Peak travel window <b>+20%</b></li>
+            <li>Seats remaining (Economy) <b>+6%</b></li>
+            <li>Booked 45+ days ahead <b>−9%</b></li>
+            <li>Route demand (7-day) <b>+4%</b></li>
+          </ul>
+        </div>
+        <div class="freeze-box" id="freezeBox">
+          <h4>Price Freeze</h4>
+          <p>Lock today's fare of ₹7,240 for 48 hours while you decide. No card charge until you book.</p>
+          <button class="btn btn-primary" id="freezeBtn">Freeze this price</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="rooms">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="sec-tag">Stays</div><h2>Rooms worth<br>waking up in.</h2></div>
+    </div>
+    <div class="roomgrid" id="roomGrid"></div>
+  </div>
+</section>
+
+<section id="cancel">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="sec-tag">Cancellation &amp; Refunds</div><h2>Cancel from here.<br>Watch the refund move.</h2></div>
+    </div>
+    <div class="card" style="padding:18px 20px;">
+      <p style="font-size:13px;color:var(--slate);">Your live bookings and refund tracker live in your account.</p>
+      <a href="login.html" class="btn btn-outline" style="margin-top:12px;">Log in to manage bookings</a>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="sec-tag">Reviews & amp; Ratings</div><h2>What travelers<br>actually found.</h2></div>
+    </div>
+    <div class="rev-controls">
+      <span style="font-family:var(--mono);font-size:11px;color:var(--slate);">128 reviews · 4.4 average</span>
+      <select class="rev-sort" id="sortSelect">
+        <option value="helpful">Most helpful</option><option value="new">Newest</option><option value="high">Highest rated</option>
+      </select>
+    </div>
+    <div class="card" id="reviewsList"></div>
+  </div>
+</section>
+
+<section id="recs">
+  <div class="wrap">
+    <div style="margin-bottom:32px;">
+      <div class="rec-heading">Picked from what you've booked.</div>
+    </div>
+    <div class="recgrid" id="recGrid"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+    <span><b>MakeMyTripe</b> © 2026</span>
+    <span style="font-size:10px;color:#8A93A8;">Book · Track · Fly ✈️</span>
+  </div>
+</footer>
+
+<script>
+/* Flight status board (mock feed) */
+const flights = [
+  {no:"FB 204", route:"DEL → BOM", status:"ontime", eta:"On time", gate:"B12", reason:null},
+  {no:"FB 517", route:"BLR → GOI", status:"delayed", eta:"Delayed 55m", gate:"C04", reason:"Air traffic congestion at Goa ATC. Revised departure 6:40 PM, new arrival 8:05 PM."},
+  {no:"FB 831", route:"BOM → DXB", status:"boarding", eta:"Boarding", gate:"A22", reason:null},
+  {no:"FB 118", route:"HYD → DEL", status:"delayed", eta:"Delayed 20m", gate:"D09", reason:"Late arrival of inbound aircraft. Revised departure 4:15 PM."},
+];
+function renderBoard(){
+  const body = document.getElementById('boardBody');
+  body.innerHTML = flights.map((f,i)=>`
+    <div class="board-row"><div class="flight-no">${f.no}</div><div class="route">${f.route}</div>
+      <div><span class="status ${f.status}">${f.eta}</span></div><div class="eta">Gate ${f.gate}</div>
+      <div>${f.reason?`<button class="reason-toggle" data-i="${i}">why?</button>`:`<span class="track-btn">TRACKING</span>`}</div>
+    </div><div class="reason-row" id="reason-${i}">${f.reason||''}</div>`).join('');
+  body.querySelectorAll('.reason-toggle').forEach(btn=>btn.addEventListener('click',()=>document.getElementById('reason-'+btn.dataset.i).classList.toggle('show')));
+}
+renderBoard();
+setInterval(()=>{
+  const f = flights[Math.floor(Math.random()*flights.length)];
+  if(f.status==='delayed'){ const m=parseInt(f.eta.match(/\d+/)?.[0]||0); if(m>5){ f.eta=`Delayed ${m-5}m`; renderBoard(); } }
+}, 6000);
+
+/* Dynamic pricing chart */
+const priceHistory=[6200,6100,6300,6450,6400,6600,6550,6700,6800,6750,6900,7000,6950,7100,7050,7150,7200,7100,7250,7300,7280,7350,7400,7380,7420,7500,7480,7550,7600,7240];
+function drawChart(){
+  const svg=document.getElementById('priceChart'); const w=560,h=150,pad=10;
+  const max=Math.max(...priceHistory), min=Math.min(...priceHistory);
+  const pts=priceHistory.map((p,i)=>{const x=pad+(i/(priceHistory.length-1))*(w-2*pad); const y=h-pad-((p-min)/(max-min))*(h-2*pad); return `${x.toFixed(1)},${y.toFixed(1)}`;});
+  const path="M"+pts.join(" L"); const areaPath=path+` L${w-pad},${h-pad} L${pad},${h-pad} Z`;
+  svg.innerHTML=`<defs><linearGradient id="fillGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1D6F64" stop-opacity="0.22"/><stop offset="100%" stop-color="#1D6F64" stop-opacity="0"/></linearGradient></defs>
+    <path d="${areaPath}" fill="url(#fillGrad)"/><path d="${path}" fill="none" stroke="#1D6F64" stroke-width="2.5"/>
+    <circle cx="${pts[pts.length-1].split(',')[0]}" cy="${pts[pts.length-1].split(',')[1]}" r="4.5" fill="#E8A33D"/>`;
+}
+drawChart();
+let frozen=false;
+document.getElementById('freezeBtn').addEventListener('click', function(){
+  frozen=!frozen; this.textContent=frozen?"Price frozen for 48h ✓":"Freeze this price"; this.classList.toggle('btn-frozen',frozen);
+});
+
+/* Rooms with images */
+const rooms = [
+  { hotel:"Taj Mahal Palace", room:"Deluxe Sea View", city:"Mumbai", price:14000, rating:4.8,
+    img:"https://images.unsplash.com/photo-1566073771259-6a8506099945?w=400&h=280&fit=crop&crop=center" },
+  { hotel:"The Oberoi", room:"Premier Room", city:"Mumbai", price:11000, rating:4.7,
+    img:"https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=400&h=280&fit=crop&crop=center" },
+  { hotel:"Leela Palace", room:"Executive Suite", city:"Bengaluru", price:9500, rating:4.6,
+    img:"https://images.unsplash.com/photo-1590490360182-c33d57733427?w=400&h=280&fit=crop&crop=center" },
+  { hotel:"ITC Grand", room:"Classic Room", city:"Delhi", price:7200, rating:4.4,
+    img:"https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400&h=280&fit=crop&crop=center" }
+];
+function renderRooms(){
+  document.getElementById('roomGrid').innerHTML = rooms.map(r=>`
+    <div class="card roomcard">
+      <div class="thumb"><img src="${r.img}" alt="${r.hotel}" style="width:100%;height:100%;object-fit:cover;" loading="lazy" onerror="this.parentNode.textContent='${r.hotel}'"></div>
+      <div class="body">
+        <h5>${r.hotel}</h5>
+        <div style="font-size:12px;color:var(--slate);">${r.room} · ${r.city} · ★ ${r.rating}</div>
+        <div class="price">₹${r.price.toLocaleString('en-IN')} / night</div>
+        <a href="login.html" class="btn btn-primary btn-block">Log in to book</a>
+      </div>
+    </div>
+  `).join('');
+}
+renderRooms();
+
+/* Reviews with images */
+let reviews=[
+  { 
+    name:"Devendra P.",
+    rating:5,
+    date:"2026-06-15",
+    body:"Price freeze saved me from a fare jump before payday.",
+    helpful:41,
+    photos:[
+      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=200&h=150&fit=crop&crop=center",
+      "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=200&h=150&fit=crop&crop=center"
+    ]
+  },
+  {
+    name:"Aakriti S.",
+    rating:5,
+    date:"2026-06-28",
+    body:"Check-in was fast and the delay notification actually matched the real gate change.",
+    helpful:34,
+    photos:[
+      "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=200&h=150&fit=crop&crop=center",
+      "https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=200&h=150&fit=crop&crop=center"
+    ]
+  },
+  {
+    name:"Rohit M.",
+    rating:4,
+    date:"2026-07-02",
+    body:"Room was exactly like the 3D preview. Docked a star since breakfast timing wasn't clear.",
+    helpful:21,
+    photos:[
+      "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=200&h=150&fit=crop&crop=center"
+    ]
+  },
+  {
+    name:"Priya K.",
+    rating:4,
+    date:"2026-07-10",
+    body:"Refund took longer than the tracker estimated by about a day. Support was responsive though.",
+    helpful:9,
+    photos:[]
+  }
+];
+
+function renderReviews(){
+  const sortVal=document.getElementById('sortSelect').value;
+  let sorted=[...reviews];
+  if(sortVal==='helpful') sorted.sort((a,b)=>b.helpful-a.helpful);
+  if(sortVal==='new') sorted.sort((a,b)=>new Date(b.date)-new Date(a.date));
+  if(sortVal==='high') sorted.sort((a,b)=>b.rating-a.rating);
+  
+  document.getElementById('reviewsList').innerHTML=sorted.map((r,i)=>{
+    let photosHtml = '';
+    if(r.photos && r.photos.length > 0){
+      photosHtml = '<div class="review-photos">' + 
+        r.photos.map(function(p){
+          return '<img src="' + p + '" alt="Review photo" class="review-photo-img" loading="lazy" onerror="this.style.display=\'none\'">';
+        }).join('') + 
+      '</div>';
+    }
+    
+    return `
+    <div class="review" style="${i>0?'border-top:1px solid var(--line);padding-top:18px;':''}">
+      <div class="rev-top"><div><span class="rev-name">${r.name}</span><div class="stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div></div><span class="rev-date">${r.date}</span></div>
+      <p class="rev-body">${r.body}</p>
+      ${photosHtml}
+      <div class="rev-actions">
+        <button class="helpful-btn" data-name="${r.name}">👍 Helpful (${r.helpful})</button>
+        <button class="reply-btn" data-name="${r.name}">Reply</button>
+        <button class="flag-btn" data-name="${r.name}">${r.flagged?'Flagged for review':'Flag'}</button>
+      </div>
+      <div class="reply-box" id="reply-${r.name.replace(/\s/g,'')}"><textarea placeholder="Write a reply…"></textarea><button class="btn btn-outline" style="margin-top:8px;font-size:10px;padding:5px 12px;">Post reply</button></div>
+    </div>`;
+  }).join('');
+  
+  document.querySelectorAll('.helpful-btn').forEach(b=>b.addEventListener('click',()=>{reviews.find(x=>x.name===b.dataset.name).helpful++; renderReviews();}));
+  document.querySelectorAll('.reply-btn').forEach(b=>b.addEventListener('click',()=>document.getElementById('reply-'+b.dataset.name.replace(/\s/g,'')).classList.toggle('show')));
+  document.querySelectorAll('.flag-btn').forEach(b=>b.addEventListener('click',()=>{const r=reviews.find(x=>x.name===b.dataset.name); r.flagged=!r.flagged; b.classList.toggle('on',r.flagged); b.textContent=r.flagged?'Flagged for review':'Flag';}));
+}
+document.getElementById('sortSelect').addEventListener('change', renderReviews);
+renderReviews();
+
+/* Recommendations with images */
+const recs = [
+  {
+    place: "Bali, Indonesia",
+    tag: "Because you liked: Goa, Andaman",
+    why: "You've booked 3 beach destinations in the last year, all rated 4★ or higher. Bali matches your preferred coastal profile.",
+    img: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=400&h=300&fit=crop&crop=center"
+  },
+  {
+    place: "Udaipur, Rajasthan",
+    tag: "Because you liked: Heritage hotels",
+    why: "Your last two hotel picks were heritage properties with lake or fort views. Udaipur is the top-rated match in that category.",
+    img: "https://images.unsplash.com/photo-1590650153855-d9e808231d41?w=400&h=300&fit=crop&crop=center"
+  },
+  {
+    place: "Munnar, Kerala",
+    tag: "Because you liked: Mountain stays",
+    why: "You saved a hill-station search twice without booking. Munnar fits your budget range and the season's price dip.",
+    img: "https://images.unsplash.com/photo-1587923623987-c7e4083beb23?w=400&h=300&fit=crop&crop=center"
+  }
+];
+
+function renderRecs(){
+  document.getElementById('recGrid').innerHTML = recs.map((r,i)=>`
+    <div class="card reccard">
+      <div class="destthumb">
+        <img src="${r.img}" alt="${r.place}" class="rec-img" loading="lazy" onerror="this.style.display='none'">
+      </div>
+      <div style="padding:12px 16px 16px;">
+        <div style="font-family:var(--display);font-weight:800;font-size:18px;margin-bottom:2px;">${r.place.split(',')[0]}</div>
+        <div style="font-size:11px;color:var(--slate);font-family:var(--mono);">${r.tag}</div>
+        <div class="why-wrap"><button class="why-btn" data-i="${i}">Why this recommendation?</button><div class="tooltip" id="tip-${i}">${r.why}</div></div>
+        <div class="rec-feedback"><button class="fb-btn" data-i="${i}" data-v="up">👍</button><button class="fb-btn" data-i="${i}" data-v="down">👎</button></div>
+        <div class="fb-note" id="fbnote-${i}"></div>
+      </div>
+    </div>
+  `).join('');
+  
+  document.querySelectorAll('.why-btn').forEach(b=>b.addEventListener('click',()=>document.getElementById('tip-'+b.dataset.i).classList.toggle('show')));
+  document.querySelectorAll('.fb-btn').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll(`.fb-btn[data-i="${b.dataset.i}"]`).forEach(g=>g.classList.remove('on'));
+    b.classList.add('on');
+    document.getElementById('fbnote-'+b.dataset.i).textContent=b.dataset.v==='up'?"Thanks — we'll show more like this.":"Got it — we'll show fewer like this.";
+  }));
+}
+renderRecs();
+</script>
+</body>
+</html>

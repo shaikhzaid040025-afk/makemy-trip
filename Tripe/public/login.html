@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log in — MakeMyTripe</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a href="index.html" class="brand"><img src="images/logo.svg" alt="" width="28" height="28">MakeMyTripe</a>
+    <ul class="navlinks"><li><a href="index.html">Home</a></li></ul>
+  </div>
+</nav>
+
+<div class="auth-shell">
+  <div class="auth-visual">
+    <img src="images/hero.svg" alt="Illustration of a plane crossing a flight path at night" style="border-radius:8px;">
+    <h2>One account. Every flight, stay, and receipt you've booked.</h2>
+    <p>Sign in to track live flight status, manage hotel bookings, and pull up payment receipts whenever you need them.</p>
+  </div>
+
+  <div class="auth-form-side">
+    <div class="auth-box">
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin">Log in</button>
+        <button class="auth-tab" id="tabRegister">Create account</button>
+      </div>
+
+      <div id="msgBox" class="form-msg"></div>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" required placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" required placeholder="••••••••">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Log in</button>
+        <p class="auth-hint" style="display:none;">Demo login — <b>demo@farebound.app</b> / <b>demo1234</b></p>
+      </form>
+
+      <form id="registerForm" style="display:none;">
+        <div class="field">
+          <label for="regName">Full name</label>
+          <input type="text" id="regName" required placeholder="Shaikh Zaid">
+        </div>
+        <div class="field">
+          <label for="regEmail">Email</label>
+          <input type="email" id="regEmail" required placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="regPassword">Password</label>
+          <input type="password" id="regPassword" required minlength="6" placeholder="At least 6 characters">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Create account</button>
+        <p class="auth-hint">Your account starts with a demo set of tracked flights, bookings and receipts.</p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<footer><div class="wrap"><b>MakeMyTripe</b> © 2026</div></footer>
+
+<script src="app.js"></script>
+</body>
+</html>

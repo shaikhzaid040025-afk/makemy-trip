@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Account — MakeMyTripe</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="landing.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a href="index.html" class="brand"><img src="images/logo.svg" alt="" width="28" height="28">MakeMyTripe</a>
+    <ul class="navlinks">
+      <li><a href="index.html">Home</a></li>
+      <li><button id="logoutBtn" class="btn btn-outline light" style="padding:7px 14px;">Log out</button></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="db-header">
+  <div class="wrap db-topbar">
+    <div class="db-profile">
+      <img src="images/avatar.svg" alt="">
+      <div>
+        <h1 id="userName">Loading…</h1>
+        <span id="userEmail"></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="db-main">
+  <div class="wrap" id="dashContent">
+    <div class="loading-state">Fetching your account…</div>
+  </div>
+</main>
+
+<footer><div class="wrap"><b>MakeMyTripe</b> © 2026</div></footer>
+
+<template id="tpl-body">
+  <section class="db-section" id="bookSection">
+    <div class="db-section-head">
+      <img src="images/icon-plane.svg" alt="">
+      <h3>Book a flight</h3>
+    </div>
+    <div class="card">
+      <div class="search-form">
+        <div class="field autocomplete-field" style="margin-bottom:0;">
+          <label for="searchSource">From</label>
+          <input type="text" id="searchSource" placeholder="e.g. Mumbai" autocomplete="off">
+          <div class="autocomplete-list" id="sourceSuggestions"></div>
+        </div>
+        <div class="field autocomplete-field" style="margin-bottom:0;">
+          <label for="searchDestination">To</label>
+          <input type="text" id="searchDestination" placeholder="e.g. Delhi" autocomplete="off">
+          <div class="autocomplete-list" id="destSuggestions"></div>
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label for="searchDate">Date</label>
+          <input type="date" id="searchDate">
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label for="searchPassengers">Passengers</label>
+          <input type="number" id="searchPassengers" min="1" max="6" value="1">
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label class="btn-spacer-label">Search</label>
+          <button class="btn btn-primary btn-block" id="searchFlightsBtn">Search flights</button>
+        </div>
+      </div>
+      <div id="flightResults"></div>
+    </div>
+  </section>
+
+  <section class="db-section" id="trackSection">
+    <div class="db-section-head">
+      <img src="images/icon-plane.svg" alt="">
+      <h3>Track any flight</h3>
+    </div>
+    <div class="card">
+      <div class="search-form" style="grid-template-columns:1fr auto;">
+        <div class="field" style="margin-bottom:0;">
+          <label for="flightStatusInput">Flight number</label>
+          <input type="text" id="flightStatusInput" placeholder="e.g. FB 204">
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label class="btn-spacer-label">Search</label>
+          <button class="btn btn-primary" id="searchStatusBtn">Check status</button>
+        </div>
+      </div>
+      <div id="flightStatusResults"></div>
+    </div>
+  </section>
+
+  <section class="db-section" id="flightsSection">
+    <div class="db-section-head">
+      <img src="images/icon-plane.svg" alt="">
+      <h3>Tracked flights</h3>
+      <span class="count" id="flightsCount"></span>
+    </div>
+    <div class="card" id="flightsList"></div>
+  </section>
+
+  <section class="db-section" id="bookRoomSection">
+    <div class="db-section-head">
+      <img src="images/icon-hotel.svg" alt="">
+      <h3>Book a room</h3>
+    </div>
+    <div class="card">
+      <div class="search-form" style="grid-template-columns:1fr 1fr 1fr auto;">
+        <div class="field autocomplete-field" style="margin-bottom:0;">
+          <label for="searchCity">City</label>
+          <input type="text" id="searchCity" placeholder="e.g. Mumbai" autocomplete="off">
+          <div class="autocomplete-list" id="roomCitySuggestions"></div>
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label for="searchCheckin">Check-in</label>
+          <input type="date" id="searchCheckin">
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label for="searchCheckout">Check-out</label>
+          <input type="date" id="searchCheckout">
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label class="btn-spacer-label">Search</label>
+          <button class="btn btn-primary btn-block" id="searchRoomsBtn">Search rooms</button>
+        </div>
+      </div>
+      <div class="roomgrid" id="roomResults" style="padding:20px;gap:18px;"></div>
+    </div>
+  </section>
+
+  <section class="db-section" id="bookingsSection">
+    <div class="db-section-head">
+      <img src="images/icon-hotel.svg" alt="">
+      <h3>Hotel bookings</h3>
+      <span class="count" id="bookingsCount"></span>
+    </div>
+    <div class="card" id="bookingsList"></div>
+  </section>
+
+  <section class="db-section" id="receiptsSection">
+    <div class="db-section-head">
+      <img src="images/icon-receipt.svg" alt="">
+      <h3>Payment receipts</h3>
+      <span class="count" id="receiptsCount"></span>
+    </div>
+    <div class="card" id="receiptsList"></div>
+  </section>
+</template>
+
+<div class="modal-overlay" id="seatModal">
+  <div class="modal-box card">
+    <div class="modal-header">
+      <h4>Select your seat</h4>
+      <button class="modal-close" id="modalCancelBtn" aria-label="Close">✕</button>
+    </div>
+    <div class="item-meta" id="seatModalFlightInfo" style="margin-bottom:14px;"></div>
+
+    <div class="seatwrap">
+      <div class="seatmap" style="padding:0;">
+        <div class="seat-grid-wrap" id="seatGridModal"></div>
+        <div class="legend">
+          <span><i></i> Standard</span>
+          <span><i class="premium"></i> Premium (+₹850)</span>
+          <span><i class="taken"></i> Taken</span>
+          <span><i class="selected"></i> Selected</span>
+        </div>
+      </div>
+      <div class="seat-summary card">
+        <h4>Your selection</h4>
+        <div class="item-meta" style="margin-top:10px;">Seat</div>
+        <div id="modalSelectedSeat" style="font-family:var(--display);font-weight:800;font-size:26px;">None</div>
+        <div class="item-meta" id="modalSeatType">Click a seat to select</div>
+        <button class="btn btn-primary btn-block" id="modalConfirmBtn" style="margin-top:20px;">Confirm seat &amp; book</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="roomModal">
+  <div class="modal-box card" style="max-width:420px;">
+    <div class="modal-header">
+      <h4>Confirm your room</h4>
+      <button class="modal-close" id="roomModalCancelBtn" aria-label="Close">✕</button>
+    </div>
+    <div id="roomModalInfo"></div>
+    <button class="btn btn-primary btn-block" id="roomModalConfirmBtn" style="margin-top:18px;">Confirm booking</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>loadDashboard();</script>
+</body>
+</html>
